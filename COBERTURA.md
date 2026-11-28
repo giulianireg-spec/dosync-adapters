@@ -41,8 +41,10 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
   Ajax no publican un protocolo: por Home Assistant o SmartThings.
 - **Próximos sin trámite (🟢):** SolarEdge (por Modbus local: su API en la nube pone la clave
   en la dirección, y DoSync no manda claves así).
-- **Con registro en el portal de la marca (🟡):** Home Connect, SmartThings sin vencimiento,
-  TTLock, Honeywell Resideo, GE SmartHQ, Danfoss Ally y Google Home APIs.
+- **Con registro en el portal de la marca (🟡):** Home Connect, TTLock, Honeywell Resideo,
+  GE SmartHQ, Danfoss Ally y Google Home APIs. SmartThings sin vencimiento ya se puede: cada usuario
+  registra su propia app de SmartThings (OAuth) y la app renueva el acceso sola; con un token
+  pegado sigue venciendo a las 24 horas.
 - **Huecos que no se pueden cubrir directo:** Ring, Arlo, Blink, Wyze, Eufy, Ecovacs, Shark,
   Whirlpool, Haier/hOn, Midea por la nube, Hive, MyQ y Amazon Alexa.
 
