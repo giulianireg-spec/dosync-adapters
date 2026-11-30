@@ -35,6 +35,9 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
   cada protocolo y falta probarlo con el aparato.
 - **Sensores:** temperatura, humedad, CO₂, puerta, movimiento y agua desde Home Assistant,
   Zigbee2MQTT, ESPHome, SwitchBot, Netatmo y Bluetooth (BTHome / pvvx). Sirven para rutinas.
+- **Matter:** directo con el hub DoSync (computadora o Raspberry Pi), que hace de controlador:
+  luces, enchufes, termostatos, persianas, cerraduras y sensores por WiFi o Ethernet. Probado con
+  un aparato Matter simulado; falta probarlo con uno real. Los de Thread, todavía no.
 - **Proyectos caseros:** cualquier equipo que se anuncie por MQTT (Tasmota, ESPHome, Shelly,
   OpenMQTTGateway, Raspberry Pi o ESP32 propios), sin Home Assistant.
 - **Funciones propias (todo lo que el aparato sabe hacer):** ver la sección al final. Las
@@ -251,7 +254,7 @@ Desarmar siempre espera la confirmación de una persona, venga la orden de donde
 | Home Assistant | todas | ✅ 🧪 (red local) |
 | Samsung SmartThings | todas | ✅ 🧪 (cuenta) · 🟡 para que el acceso no venza |
 | Zigbee2MQTT, deCONZ, ESPHome, Homematic CCU | todas | ✅ 🧪 (red local) |
-| Matter | todas | ↪ (por Home Assistant) · 🟡 directo con Google Home APIs |
+| Matter (por WiFi o Ethernet: luces, enchufes, termostatos, persianas, cerraduras y sensores) | todas | ✅ 🧪 directo con el hub DoSync en una computadora o Raspberry Pi: el hub es el controlador y se suma cada aparato con su código. Thread todavía no (hace falta un border router). También por Home Assistant |
 | Hubitat | NA | ✅ 🧪 (red local, Maker API) |
 | Homey Pro | EU | ✅ 🧪 (red local, clave API) |
 | Klipper / OctoPrint (impresoras 3D) | todas | ✅ 🧪 (red local) |
