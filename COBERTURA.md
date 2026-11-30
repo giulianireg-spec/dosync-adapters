@@ -7,13 +7,14 @@ vez que se agrega un adaptador.
 *Brand coverage of the DoSync app across North America, Latin America and Europe,
 updated every time an adapter is added.*
 
-Última revisión: **14 de noviembre de 2026** (se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
+Última revisión: **30 de noviembre de 2026** (se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
 
 ## Cómo leer la tabla
 
 | Marca | Significado |
 |---|---|
-| ✅ | Funciona hoy. Entre paréntesis, cómo (red local, cuenta de la marca, infrarrojo). |
+| ✅ | Funciona hoy, **probado con el aparato real**. Entre paréntesis, cómo (red local, cuenta de la marca, infrarrojo). |
+| ✅ 🧪 | Está hecho y pasa las pruebas con un simulador del protocolo de la marca, pero **todavía no se probó con el aparato real**. Puede fallar con un modelo o firmware que el simulador no cubre. |
 | 🟢 | Se puede sumar: tiene protocolo público o un emparejamiento legítimo. Pendiente nuestro. |
 | 🟡 | Se puede sumar, pero hay que registrar DoSync en el portal de la marca. |
 | ↪ | No tiene integración directa, pero funciona a través de Home Assistant, SmartThings, Matter o infrarrojo. |
@@ -29,6 +30,9 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 ## Resumen
 
 - **Funcionan hoy:** 80 marcas o familias, más cientos de aires, teles y equipos por infrarrojo.
+  **Probadas con el aparato real:** Philips WiZ, teles Samsung y Philips, teles y aires por infrarrojo
+  (un aire Hyundai real) y parlantes Bluetooth. El resto (🧪) pasa las pruebas con simuladores de
+  cada protocolo y falta probarlo con el aparato.
 - **Sensores:** temperatura, humedad, CO₂, puerta, movimiento y agua desde Home Assistant,
   Zigbee2MQTT, ESPHome, SwitchBot, Netatmo y Bluetooth (BTHome / pvvx). Sirven para rutinas.
 - **Proyectos caseros:** cualquier equipo que se anuncie por MQTT (Tasmota, ESPHome, Shelly,
@@ -54,20 +58,20 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 
 | Marca | Región | Estado |
 |---|---|---|
-| Philips Hue | NA · LA · EU | ✅ (red local, con el puente; avisa si una lámpara no responde) |
+| Philips Hue | NA · LA · EU | ✅ 🧪 (red local, con el puente; avisa si una lámpara no responde) |
 | Philips WiZ | NA · LA · EU | ✅ (red local) |
-| TP-Link Kasa | NA · LA | ✅ (red local) |
-| TP-Link Tapo | NA · LA · EU | ✅ (red local) |
-| Smart Life / Tuya y sus marcas: Positivo, Nexxt, Steren, Feit, Nedis, Lidl Livarno, Ledvance WiFi | NA · LA · EU | ✅ (red local o cuenta Tuya) |
-| Calex (luces, tiras LED y enchufes) | EU | ✅ (es Tuya: los aparatos se pasan de la app Calex Smart a Smart Life) |
-| Govee | NA · EU | ✅ (red local o cuenta) |
-| Xiaomi / Mi Home y Yeelight | LA · EU | ✅ (red local) |
-| Shelly | EU · NA | ✅ (red local; también con contraseña, 1.ª y 2.ª generación) |
-| Sonoff (modo DIY) y Tasmota | LA · EU | ✅ (red local; Tasmota también con contraseña) |
-| IKEA DIRIGERA | EU · NA | ✅ (red local) |
-| LIFX, Nanoleaf, Elgato, WLED, Magic Home | NA · EU | ✅ (red local) |
-| Belkin Wemo | NA | ✅ (red local) |
-| Lutron Caséta Smart Bridge PRO y RA2 Select | NA | ✅ (red local, protocolo de integración oficial de Lutron) |
+| TP-Link Kasa | NA · LA | ✅ 🧪 (red local) |
+| TP-Link Tapo | NA · LA · EU | ✅ 🧪 (red local) |
+| Smart Life / Tuya y sus marcas: Positivo, Nexxt, Steren, Feit, Nedis, Lidl Livarno, Ledvance WiFi | NA · LA · EU | ✅ 🧪 (red local o cuenta Tuya) |
+| Calex (luces, tiras LED y enchufes) | EU | ✅ 🧪 (es Tuya: los aparatos se pasan de la app Calex Smart a Smart Life) |
+| Govee | NA · EU | ✅ 🧪 (red local o cuenta) |
+| Xiaomi / Mi Home y Yeelight | LA · EU | ✅ 🧪 (red local) |
+| Shelly | EU · NA | ✅ 🧪 (red local; también con contraseña, 1.ª y 2.ª generación) |
+| Sonoff (modo DIY) y Tasmota | LA · EU | ✅ 🧪 (red local; Tasmota también con contraseña) |
+| IKEA DIRIGERA | EU · NA | ✅ 🧪 (red local) |
+| LIFX, Nanoleaf, Elgato, WLED, Magic Home | NA · EU | ✅ 🧪 (red local) |
+| Belkin Wemo | NA | ✅ 🧪 (red local) |
+| Lutron Caséta Smart Bridge PRO y RA2 Select | NA | ✅ 🧪 (red local, protocolo de integración oficial de Lutron) |
 | Lutron Caséta con el puente común | NA | ↪ (SmartThings o Home Assistant) |
 | Leviton, Eve | NA · EU | ↪ (Matter o SmartThings) |
 | Innr, Osram/Ledvance Zigbee, Aqara | EU · LA | ↪ (Zigbee2MQTT, deCONZ, Matter) |
@@ -80,18 +84,18 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Marca | Región | Estado |
 |---|---|---|
 | Samsung | NA · LA · EU | ✅ (red local) |
-| LG | NA · LA · EU | ✅ (red local) |
-| TCL (Google TV o Roku TV) | NA · LA · EU | ✅ (red local) |
-| Hisense con Google TV o Roku TV | NA · LA · EU | ✅ (red local) |
+| LG | NA · LA · EU | ✅ 🧪 (red local) |
+| TCL (Google TV o Roku TV) | NA · LA · EU | ✅ 🧪 (red local) |
+| Hisense con Google TV o Roku TV | NA · LA · EU | ✅ 🧪 (red local) |
 | Hisense con VIDAA | NA · LA · EU | ↪ (infrarrojo) · ⛔ por red |
-| Sony Bravia | NA · LA · EU | ✅ (control por IP oficial de Sony; las que tienen Google TV, también como Android TV) |
+| Sony Bravia | NA · LA · EU | ✅ 🧪 (control por IP oficial de Sony; las que tienen Google TV, también como Android TV) |
 | Philips | EU · LA | ✅ (red local) |
-| Roku | NA · LA | ✅ (red local) |
-| Amazon Fire TV y aparatos Android | NA · LA · EU | ✅ (ADB en la red local) |
-| Chromecast / Google TV Streamer | NA · LA · EU | ✅ (red local) |
-| Vizio | NA | ✅ (red local) |
-| Panasonic (hasta 2018) | EU · LA | ✅ (red local) |
-| Xiaomi, Sharp, Noblex, BGH y otras con Android TV | LA · EU | ✅ (red local) |
+| Roku | NA · LA | ✅ 🧪 (red local) |
+| Amazon Fire TV y aparatos Android | NA · LA · EU | ✅ 🧪 (ADB en la red local) |
+| Chromecast / Google TV Streamer | NA · LA · EU | ✅ 🧪 (red local) |
+| Vizio | NA | ✅ 🧪 (red local) |
+| Panasonic (hasta 2018) | EU · LA | ✅ 🧪 (red local) |
+| Xiaomi, Sharp, Noblex, BGH y otras con Android TV | LA · EU | ✅ 🧪 (red local) |
 | Cualquier tele con control remoto | todas | ✅ (infrarrojo) |
 | Apple TV | NA · EU | ⛔ |
 
@@ -99,10 +103,10 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 
 | Marca | Región | Estado |
 |---|---|---|
-| Sonos | NA · EU | ✅ (red local) |
-| Bose SoundTouch | NA · EU | ✅ (red local) |
-| Denon / Marantz / HEOS, Yamaha MusicCast, Onkyo / Pioneer | NA · EU | ✅ (red local) |
-| Google Nest y parlantes con Google Cast (JBL, Sony) | NA · LA · EU | ✅ (red local) |
+| Sonos | NA · EU | ✅ 🧪 (red local) |
+| Bose SoundTouch | NA · EU | ✅ 🧪 (red local) |
+| Denon / Marantz / HEOS, Yamaha MusicCast, Onkyo / Pioneer | NA · EU | ✅ 🧪 (red local) |
+| Google Nest y parlantes con Google Cast (JBL, Sony) | NA · LA · EU | ✅ 🧪 (red local) |
 | Parlantes Bluetooth (LG XBOOM, JBL) | todas | ✅ (Bluetooth) |
 | Amazon Echo, Apple HomePod | NA · LA · EU | ⛔ |
 
@@ -112,15 +116,15 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 |---|---|---|
 | Cualquier aire con control remoto: BGH, Philco, Surrey, Carrier, Midea, Hisense, Mirage, Fujitsu, Hitachi | todas | ✅ (infrarrojo, biblioteca de cientos de modelos) |
 | Hyundai (aires) | LA | ✅ (infrarrojo; **probado con un aire real** desde el emisor del celular, modelo HY6INV) |
-| LG ThinQ | NA · LA · EU | ✅ (cuenta de la marca) |
-| Samsung WindFree | NA · LA · EU | ✅ (SmartThings) |
-| Daikin | EU · NA | ✅ (red local) |
-| Gree | LA · EU | ✅ (red local) |
-| Google Nest (termostatos) | NA · EU | ✅ (cuenta de la marca) |
-| tado° | EU | ✅ (cuenta de la marca) |
-| Netatmo / Legrand / BTicino | EU | ✅ (cuenta de la marca) |
-| Bosch Smart Home, Homematic, FRITZ!DECT | EU | ✅ (red local) |
-| Drayton Wiser | EU (Reino Unido) | ✅ (red local, con la clave del modo Setup del hub) |
+| LG ThinQ | NA · LA · EU | ✅ 🧪 (cuenta de la marca) |
+| Samsung WindFree | NA · LA · EU | ✅ 🧪 (SmartThings) |
+| Daikin | EU · NA | ✅ 🧪 (red local) |
+| Gree | LA · EU | ✅ 🧪 (red local) |
+| Google Nest (termostatos) | NA · EU | ✅ 🧪 (cuenta de la marca) |
+| tado° | EU | ✅ 🧪 (cuenta de la marca) |
+| Netatmo / Legrand / BTicino | EU | ✅ 🧪 (cuenta de la marca) |
+| Bosch Smart Home, Homematic, FRITZ!DECT | EU | ✅ 🧪 (red local) |
+| Drayton Wiser | EU (Reino Unido) | ✅ 🧪 (red local, con la clave del modo Setup del hub) |
 | Honeywell / Resideo (Lyric, T-series) | NA · EU | 🟡 (programa de desarrolladores de Resideo) |
 | Danfoss Ally | EU | 🟡 (API oficial con registro) |
 | ecobee | NA | ↪ (Home Assistant; no da claves nuevas a desarrolladores) |
@@ -131,24 +135,24 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 
 | Marca | Región | Estado |
 |---|---|---|
-| Samsung | NA · LA · EU | ✅ (SmartThings) |
-| LG ThinQ | NA · LA · EU | ✅ (cuenta de la marca) |
-| Electrolux / AEG / Frigidaire | NA · LA · EU | ✅ (cuenta de la marca) |
-| Miele | EU · NA | ✅ (cuenta de la marca) |
+| Samsung | NA · LA · EU | ✅ 🧪 (SmartThings) |
+| LG ThinQ | NA · LA · EU | ✅ 🧪 (cuenta de la marca) |
+| Electrolux / AEG / Frigidaire | NA · LA · EU | ✅ 🧪 (cuenta de la marca) |
+| Miele | EU · NA | ✅ 🧪 (cuenta de la marca) |
 | Bosch / Siemens / Neff / Balay (Home Connect) | EU · NA · LA | 🟡 (registro en Home Connect) |
 | GE Appliances (SmartHQ) | NA | 🟡 (programa de desarrolladores SmartHQ) |
-| Aparatos sin conexión (microondas, cafetera) | todas | ✅ (enchufe inteligente) |
+| Aparatos sin conexión (microondas, cafetera) | todas | ✅ 🧪 (enchufe inteligente) |
 | Whirlpool, Haier / Candy (hOn), Midea | todas | ⛔ (↪ SmartThings si la marca lo permite) |
 
 ## Cerraduras y portones
 
 | Marca | Región | Estado |
 |---|---|---|
-| Nuki | EU | ✅ (red local) |
-| Tedee | EU | ✅ (red local) |
-| SwitchBot | NA · EU | ✅ (cuenta de la marca) |
-| Portones con ratgdo / ESPHome | NA | ✅ (red local) |
-| Tailwind (portones) | NA | ✅ (red local) |
+| Nuki | EU | ✅ 🧪 (red local) |
+| Tedee | EU | ✅ 🧪 (red local) |
+| SwitchBot | NA · EU | ✅ 🧪 (cuenta de la marca) |
+| Portones con ratgdo / ESPHome | NA | ✅ 🧪 (red local) |
+| Tailwind (portones) | NA | ✅ 🧪 (red local) |
 | TTLock y las cerraduras chinas que lo usan | LA · EU | 🟡 (registro en su plataforma abierta) |
 | Yale / August, Schlage, Kwikset, Level | NA · EU | ↪ (Matter o Home Assistant) |
 | Samsung (cerraduras SDS) | LA · NA | ↪ (SmartThings) |
@@ -159,9 +163,9 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 
 | Marca | Región | Estado |
 |---|---|---|
-| Hikvision, Dahua, Reolink, Amcrest, Imou, Ezviz y toda cámara ONVIF | todas | ✅ (red local: foto y **video en vivo** por RTSP; Imou Cruiser SE+ encontrada en una red real) |
-| TP-Link Tapo (cámaras) | NA · LA · EU | ✅ (ONVIF en el puerto 2020, foto y video en vivo) |
-| Google Nest (cámaras y timbres) | NA · EU | ✅ (avisos de movimiento, personas y timbre por Pub/Sub; sin fotos: la API solo da video en vivo) |
+| Hikvision, Dahua, Reolink, Amcrest, Imou, Ezviz y toda cámara ONVIF | todas | ✅ 🧪 (red local: foto y **video en vivo** por RTSP; Imou Cruiser SE+ encontrada en una red real) |
+| TP-Link Tapo (cámaras) | NA · LA · EU | ✅ 🧪 (ONVIF en el puerto 2020, foto y video en vivo) |
+| Google Nest (cámaras y timbres) | NA · EU | ✅ 🧪 (avisos de movimiento, personas y timbre por Pub/Sub; sin fotos: la API solo da video en vivo) |
 | Intelbras Mibo | LA (Brasil) | ❓ (ONVIF según el modelo) |
 | Ring, Arlo, Blink, Wyze, Eufy | NA · EU | ⛔ |
 
@@ -169,8 +173,8 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 
 | Marca | Región | Estado |
 |---|---|---|
-| iRobot Roomba / Braava | NA · LA · EU | ✅ (red local) |
-| Xiaomi, Roborock y Dreame vinculados a Mi Home | LA · EU · NA | ✅ (red local) |
+| iRobot Roomba / Braava | NA · LA · EU | ✅ 🧪 (red local) |
+| Xiaomi, Roborock y Dreame vinculados a Mi Home | LA · EU · NA | ✅ 🧪 (red local) |
 | Roborock y Dreame con su propia app | todas | ⛔ (↪ Home Assistant) |
 | Ecovacs, Shark, Eufy, Narwal | todas | ⛔ |
 
@@ -178,10 +182,10 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 
 | Marca | Región | Estado |
 |---|---|---|
-| Somfy TaHoma | EU · LA | ✅ (red local) |
-| Hunter Douglas PowerView | NA · EU | ✅ (red local) |
-| IKEA, SwitchBot Curtain | EU · NA | ✅ |
-| Lutron Serena | NA | ✅ (con Smart Bridge PRO o RA2 Select) |
+| Somfy TaHoma | EU · LA | ✅ 🧪 (red local) |
+| Hunter Douglas PowerView | NA · EU | ✅ 🧪 (red local) |
+| IKEA, SwitchBot Curtain | EU · NA | ✅ 🧪 |
+| Lutron Serena | NA | ✅ 🧪 (con Smart Bridge PRO o RA2 Select) |
 
 ## Sensores (temperatura, humedad, CO₂, puerta, movimiento, agua)
 
@@ -190,20 +194,20 @@ humedad, prendé el extractor") o se consultan sin IA ("¿qué humedad hay en el
 
 | Marca o fuente | Región | Estado |
 |---|---|---|
-| Cualquier sensor en Home Assistant (Zigbee, Z-Wave, Matter, Aqara, Sonoff…) | todas | ✅ (red local) |
-| Cualquier sensor en Zigbee2MQTT (Aqara, Sonoff, Tuya Zigbee, IKEA…) | todas | ✅ (red local; al instante si el broker retiene los mensajes) |
-| Placas ESPHome con sensores (DHT, BME280, SCD40, PIR, contacto) | todas | ✅ (red local) |
-| SwitchBot Meter, Meter Plus, Meter Pro (CO₂), Outdoor, Hub 2, puerta, movimiento, agua | todas | ✅ (cuenta de la marca) |
-| Netatmo estación meteorológica y Healthy Home Coach | EU · NA | ✅ (cuenta de la marca; si se conectó antes, volver a conectar) |
-| Shelly BLU (puerta, movimiento, H&T) | todas | ✅ (Bluetooth, BTHome) |
-| Termómetros Xiaomi LYWSD03MMC y similares con firmware pvvx o ATC | todas | ✅ (Bluetooth) |
+| Cualquier sensor en Home Assistant (Zigbee, Z-Wave, Matter, Aqara, Sonoff…) | todas | ✅ 🧪 (red local) |
+| Cualquier sensor en Zigbee2MQTT (Aqara, Sonoff, Tuya Zigbee, IKEA…) | todas | ✅ 🧪 (red local; al instante si el broker retiene los mensajes) |
+| Placas ESPHome con sensores (DHT, BME280, SCD40, PIR, contacto) | todas | ✅ 🧪 (red local) |
+| SwitchBot Meter, Meter Plus, Meter Pro (CO₂), Outdoor, Hub 2, puerta, movimiento, agua | todas | ✅ 🧪 (cuenta de la marca) |
+| Netatmo estación meteorológica y Healthy Home Coach | EU · NA | ✅ 🧪 (cuenta de la marca; si se conectó antes, volver a conectar) |
+| Shelly BLU (puerta, movimiento, H&T) | todas | ✅ 🧪 (Bluetooth, BTHome) |
+| Termómetros Xiaomi LYWSD03MMC y similares con firmware pvvx o ATC | todas | ✅ 🧪 (Bluetooth) |
 | Termómetros Xiaomi con el firmware original | todas | ↪ (cifran con una clave de la nube de Xiaomi: por Home Assistant) |
 | Shelly H&T y Door/Window por WiFi | todas | ↪ (duermen para ahorrar pila: por Home Assistant o MQTT) |
 | Sensores Tuya / Smart Life | todas | ↪ (por Home Assistant o Zigbee2MQTT) |
-| Awair (Element, Omni, Mint) | NA | ✅ (red local) |
-| Hubitat y Homey: cualquier sensor que tengan | NA · EU | ✅ (red local) |
-| Enphase: producción solar y consumo (W) | NA · EU | ✅ (red local) |
-| Google Nest: movimiento en cámaras y timbres | NA · EU | ✅ (avisos por Pub/Sub) |
+| Awair (Element, Omni, Mint) | NA | ✅ 🧪 (red local) |
+| Hubitat y Homey: cualquier sensor que tengan | NA · EU | ✅ 🧪 (red local) |
+| Enphase: producción solar y consumo (W) | NA · EU | ✅ 🧪 (red local) |
+| Google Nest: movimiento en cámaras y timbres | NA · EU | ✅ 🧪 (avisos por Pub/Sub) |
 
 ## Alarmas
 
@@ -211,7 +215,7 @@ Desarmar siempre espera la confirmación de una persona, venga la orden de donde
 
 | Marca | Región | Estado |
 |---|---|---|
-| DSC PowerSeries y Neo con Envisalink (EVL-3, EVL-4, UNO) | NA · LA | ✅ (red local, TPI publicado por Eyez-On) |
+| DSC PowerSeries y Neo con Envisalink (EVL-3, EVL-4, UNO) | NA · LA | ✅ 🧪 (red local, TPI publicado por Eyez-On) |
 | Honeywell / Ademco Vista con Envisalink | NA | 🟢 (mismo módulo, otro dialecto del TPI) |
 | Cualquier alarma en Home Assistant o SmartThings | todas | ↪ |
 | Risco (LightSYS, Agility) | EU · LA | ↪ (sin protocolo publicado: por Home Assistant) |
@@ -223,34 +227,34 @@ Desarmar siempre espera la confirmación de una persona, venga la orden de donde
 
 | Fuente | Región | Estado |
 |---|---|---|
-| Cualquier equipo con descubrimiento MQTT (Tasmota, ESPHome, Shelly, OpenMQTTGateway, Frigate, scripts propios) | todas | ✅ (broker de la casa; luces, enchufes, persianas, cerraduras y sensores) |
-| Placas ESPHome por su API nativa | todas | ✅ (red local) |
-| Tasmota, WLED, Sonoff DIY por HTTP | todas | ✅ (red local) |
-| Impresoras 3D con OctoPrint o Klipper | todas | ✅ (red local) |
+| Cualquier equipo con descubrimiento MQTT (Tasmota, ESPHome, Shelly, OpenMQTTGateway, Frigate, scripts propios) | todas | ✅ 🧪 (broker de la casa; luces, enchufes, persianas, cerraduras y sensores) |
+| Placas ESPHome por su API nativa | todas | ✅ 🧪 (red local) |
+| Tasmota, WLED, Sonoff DIY por HTTP | todas | ✅ 🧪 (red local) |
+| Impresoras 3D con OctoPrint o Klipper | todas | ✅ 🧪 (red local) |
 | Raspberry Pi sin MQTT ni Home Assistant | todas | ↪ (publicar por MQTT con [descubrimiento](https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery)) |
 
 ## Energía y calidad del aire
 
 | Marca | Región | Estado |
 |---|---|---|
-| Shelly EM, enchufes con medición | todas | ✅ (red local) |
-| Enphase (solar) | NA · EU | ✅ (red local, con el token de Enlighten) |
+| Shelly EM, enchufes con medición | todas | ✅ 🧪 (red local) |
+| Enphase (solar) | NA · EU | ✅ 🧪 (red local, con el token de Enlighten) |
 | SolarEdge (solar) | NA · EU | 🟢 (Modbus TCP local, SunSpec; la API en la nube lleva la clave en la dirección) |
-| Awair (calidad del aire) | NA | ✅ (red local) |
-| Rachio (riego) | NA | ✅ (cuenta de la marca) |
+| Awair (calidad del aire) | NA | ✅ 🧪 (red local) |
+| Rachio (riego) | NA | ✅ 🧪 (cuenta de la marca) |
 | Emporia, Sense | NA | ⛔ |
 
 ## Centrales y ecosistemas
 
 | Marca | Región | Estado |
 |---|---|---|
-| Home Assistant | todas | ✅ (red local) |
-| Samsung SmartThings | todas | ✅ (cuenta) · 🟡 para que el acceso no venza |
-| Zigbee2MQTT, deCONZ, ESPHome, Homematic CCU | todas | ✅ (red local) |
+| Home Assistant | todas | ✅ 🧪 (red local) |
+| Samsung SmartThings | todas | ✅ 🧪 (cuenta) · 🟡 para que el acceso no venza |
+| Zigbee2MQTT, deCONZ, ESPHome, Homematic CCU | todas | ✅ 🧪 (red local) |
 | Matter | todas | ↪ (por Home Assistant) · 🟡 directo con Google Home APIs |
-| Hubitat | NA | ✅ (red local, Maker API) |
-| Homey Pro | EU | ✅ (red local, clave API) |
-| Klipper / OctoPrint (impresoras 3D) | todas | ✅ (red local) |
+| Hubitat | NA | ✅ 🧪 (red local, Maker API) |
+| Homey Pro | EU | ✅ 🧪 (red local, clave API) |
+| Klipper / OctoPrint (impresoras 3D) | todas | ✅ 🧪 (red local) |
 | Apple Home, Amazon Alexa | todas | ⛔ (no tienen API para Android) |
 
 ---
