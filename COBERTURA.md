@@ -7,7 +7,7 @@ vez que se agrega un adaptador.
 *Brand coverage of the DoSync app across North America, Latin America and Europe,
 updated every time an adapter is added.*
 
-Última revisión: **30 de noviembre de 2026** (se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
+Última revisión: **4 de diciembre de 2026** (MQTT: el estado de los sensores llega en vivo; antes, se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
 
 ## Cómo leer la tabla
 
@@ -230,7 +230,7 @@ Desarmar siempre espera la confirmación de una persona, venga la orden de donde
 
 | Fuente | Región | Estado |
 |---|---|---|
-| Cualquier equipo con descubrimiento MQTT (Tasmota, ESPHome, Shelly, OpenMQTTGateway, Frigate, scripts propios) | todas | ✅ 🧪 (broker de la casa; luces, enchufes, persianas, cerraduras y sensores) |
+| Cualquier equipo con descubrimiento MQTT (Tasmota, ESPHome, Shelly, OpenMQTTGateway, Frigate, scripts propios) | todas | ✅ 🧪 (broker de la casa; luces, enchufes, persianas, cerraduras y sensores; el estado llega en vivo, al instante, con una sola conexión al broker. El descubrimiento se probó con un sensor de movimiento real en una Raspberry Pi; el estado en vivo, con un broker Mosquitto local) |
 | Placas ESPHome por su API nativa | todas | ✅ 🧪 (red local) |
 | Tasmota, WLED, Sonoff DIY por HTTP | todas | ✅ 🧪 (red local) |
 | Impresoras 3D con OctoPrint o Klipper | todas | ✅ 🧪 (red local) |
