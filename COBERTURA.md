@@ -128,6 +128,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Netatmo / Legrand / BTicino | EU | ✅ 🧪 (cuenta de la marca) |
 | Bosch Smart Home, Homematic, FRITZ!DECT | EU | ✅ 🧪 (red local) |
 | Drayton Wiser | EU (Reino Unido) | ✅ 🧪 (red local, con la clave del modo Setup del hub) |
+| Válvulas de radiador Tuya Zigbee (EZAIOT y otras marcas Smart Life, con su gateway) | EU | ✅ 🧪 (cuenta Tuya: temperatura pedida y medida, de a medio grado; el modo propio de cada válvula como función) |
 | Honeywell / Resideo (Lyric, T-series) | NA · EU | 🟡 (programa de desarrolladores de Resideo) |
 | Danfoss Ally | EU | 🟡 (API oficial con registro) |
 | ecobee | NA | ↪ (Home Assistant; no da claves nuevas a desarrolladores) |
