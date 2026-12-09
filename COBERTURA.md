@@ -129,6 +129,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Bosch Smart Home, Homematic, FRITZ!DECT | EU | ✅ 🧪 (red local) |
 | Drayton Wiser | EU (Reino Unido) | ✅ 🧪 (red local, con la clave del modo Setup del hub) |
 | Válvulas de radiador Tuya Zigbee (EZAIOT y otras marcas Smart Life, con su gateway) | EU | ✅ 🧪 (cuenta Tuya: temperatura pedida y medida, de a medio grado; el modo propio de cada válvula como función) |
+| Termostatos Tuya Zigbee de caldera o bomba de calor (con su gateway), aunque no sigan el conjunto estándar de Tuya | EU | ✅ 🧪 (cuenta Tuya: se toman del modelo del aparato; encendido, temperatura y sus programas como funciones) |
 | Honeywell / Resideo (Lyric, T-series) | NA · EU | 🟡 (programa de desarrolladores de Resideo) |
 | Danfoss Ally | EU | 🟡 (API oficial con registro) |
 | ecobee | NA | ↪ (Home Assistant; no da claves nuevas a desarrolladores) |
@@ -285,7 +286,7 @@ aparato muestra en sus controles lo que sabe hacer, y la IA también puede usarl
 
 | Marca o plataforma | Qué se suma | De dónde sale |
 |---|---|---|
-| Tuya / Smart Life (y sus marcas) | Todas las funciones del aparato: modos, niveles, temporizadores, traba para chicos… | Especificación de cada aparato |
+| Tuya / Smart Life (y sus marcas) | Todas las funciones del aparato: modos, niveles, temporizadores, traba para chicos… | Especificación de cada aparato (o su modelo, si no sigue el estándar) |
 | SmartThings | Los comandos de cada capacidad con sus valores | Definiciones de capacidades |
 | Home Assistant | Listas, números, botones, sirenas y textos | Entidades del usuario |
 | Homey · Hubitat | Capacidades que se pueden cambiar · comandos sin parámetros | Lo que informa el hub |
