@@ -7,7 +7,7 @@ vez que se agrega un adaptador.
 *Brand coverage of the DoSync app across North America, Latin America and Europe,
 updated every time an adapter is added.*
 
-Última revisión: **4 de diciembre de 2026** (MQTT: el estado de los sensores llega en vivo; antes, se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
+Última revisión: **15 de diciembre de 2026** (Smart Life / Tuya pasa a probado con aparatos reales; se aclara que los ventiladores con control remoto se manejan por infrarrojo; antes, MQTT: el estado de los sensores llega en vivo; antes, se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
 
 ## Cómo leer la tabla
 
@@ -30,7 +30,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 ## Resumen
 
 - **Funcionan hoy:** 80 marcas o familias, más cientos de aires, teles y equipos por infrarrojo.
-  **Probadas con el aparato real:** Philips WiZ, teles Samsung y Philips, teles y aires por infrarrojo
+  **Probadas con el aparato real:** Philips WiZ, Smart Life / Tuya, teles Samsung y Philips, teles y aires por infrarrojo
   (un aire Hyundai real) y parlantes Bluetooth. El resto (🧪) pasa las pruebas con simuladores de
   cada protocolo y falta probarlo con el aparato.
 - **Sensores:** temperatura, humedad, CO₂, puerta, movimiento y agua desde Home Assistant,
@@ -65,8 +65,8 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Philips WiZ | NA · LA · EU | ✅ (red local) |
 | TP-Link Kasa | NA · LA | ✅ 🧪 (red local) |
 | TP-Link Tapo | NA · LA · EU | ✅ 🧪 (red local) |
-| Smart Life / Tuya y sus marcas: Positivo, Nexxt, Steren, Feit, Nedis, Lidl Livarno, Ledvance WiFi | NA · LA · EU | ✅ 🧪 (red local o cuenta Tuya) |
-| Calex (luces, tiras LED y enchufes) | EU | ✅ 🧪 (es Tuya: los aparatos se pasan de la app Calex Smart a Smart Life) |
+| Smart Life / Tuya y sus marcas: Positivo, Nexxt, Steren, Feit, Nedis, Lidl Livarno, Ledvance WiFi | NA · LA · EU | ✅ (red local o cuenta Tuya; **probado con aparatos reales**) |
+| Calex (luces, tiras LED y enchufes) | EU | ✅ (es Tuya: los aparatos se pasan de la app Calex Smart a Smart Life) |
 | Govee | NA · EU | ✅ 🧪 (red local o cuenta) |
 | Xiaomi / Mi Home y Yeelight | LA · EU | ✅ 🧪 (red local) |
 | Shelly | EU · NA | ✅ 🧪 (red local; también con contraseña, 1.ª y 2.ª generación) |
@@ -119,6 +119,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 |---|---|---|
 | Cualquier aire con control remoto: BGH, Philco, Surrey, Carrier, Midea, Hisense, Mirage, Fujitsu, Hitachi | todas | ✅ (infrarrojo, biblioteca de cientos de modelos) |
 | Hyundai (aires) | LA | ✅ (infrarrojo; **probado con un aire real** desde el emisor del celular, modelo HY6INV) |
+| Ventiladores con control remoto | todas | ✅ 🧪 (infrarrojo: de la biblioteca o aprendiendo los botones del control) |
 | LG ThinQ | NA · LA · EU | ✅ 🧪 (cuenta de la marca) |
 | Samsung WindFree | NA · LA · EU | ✅ 🧪 (SmartThings) |
 | Daikin | EU · NA | ✅ 🧪 (red local) |
@@ -128,8 +129,8 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Netatmo / Legrand / BTicino | EU | ✅ 🧪 (cuenta de la marca) |
 | Bosch Smart Home, Homematic, FRITZ!DECT | EU | ✅ 🧪 (red local) |
 | Drayton Wiser | EU (Reino Unido) | ✅ 🧪 (red local, con la clave del modo Setup del hub) |
-| Válvulas de radiador Tuya Zigbee (EZAIOT y otras marcas Smart Life, con su gateway) | EU | ✅ 🧪 (cuenta Tuya: temperatura pedida y medida, de a medio grado; el modo propio de cada válvula como función) |
-| Termostatos Tuya Zigbee de caldera o bomba de calor (con su gateway), aunque no sigan el conjunto estándar de Tuya | EU | ✅ 🧪 (cuenta Tuya: se toman del modelo del aparato; encendido, temperatura y sus programas como funciones) |
+| Válvulas de radiador Tuya Zigbee (EZAIOT y otras marcas Smart Life, con su gateway) | EU | ✅ (cuenta Tuya, **probado con válvulas reales**: temperatura pedida y medida, de a medio grado; el modo propio de cada válvula como función) |
+| Termostatos Tuya Zigbee de caldera o bomba de calor (con su gateway), aunque no sigan el conjunto estándar de Tuya | EU | ✅ (cuenta Tuya, **probado con uno real**: se toman del modelo del aparato; encendido, temperatura y sus programas como funciones) |
 | Honeywell / Resideo (Lyric, T-series) | NA · EU | 🟡 (programa de desarrolladores de Resideo) |
 | Danfoss Ally | EU | 🟡 (API oficial con registro) |
 | ecobee | NA | ↪ (Home Assistant; no da claves nuevas a desarrolladores) |
