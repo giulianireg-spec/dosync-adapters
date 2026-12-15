@@ -7,7 +7,7 @@ vez que se agrega un adaptador.
 *Brand coverage of the DoSync app across North America, Latin America and Europe,
 updated every time an adapter is added.*
 
-Última revisión: **15 de diciembre de 2026** (Smart Life / Tuya pasa a probado con aparatos reales; se aclara que los ventiladores con control remoto se manejan por infrarrojo; antes, MQTT: el estado de los sensores llega en vivo; antes, se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
+Última revisión: **15 de diciembre de 2026** (el consumo de los enchufes de Home Assistant, Zigbee2MQTT, Hubitat y Homey sirve para rutinas, desde la 0.6.9; antes, Smart Life / Tuya pasa a probado con aparatos reales; se aclara que los ventiladores con control remoto se manejan por infrarrojo; antes, MQTT: el estado de los sensores llega en vivo; antes, se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
 
 ## Cómo leer la tabla
 
@@ -35,6 +35,8 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
   cada protocolo y falta probarlo con el aparato.
 - **Sensores:** temperatura, humedad, CO₂, puerta, movimiento y agua desde Home Assistant,
   Zigbee2MQTT, ESPHome, SwitchBot, Netatmo y Bluetooth (BTHome / pvvx). Sirven para rutinas.
+  También el consumo (W) de los enchufes que lo miden en Home Assistant, Zigbee2MQTT, Hubitat y
+  Homey (desde la 0.6.9). El de los enchufes Shelly y Tapo por WiFi, todavía no.
 - **Matter:** directo con el hub DoSync (computadora o Raspberry Pi), que hace de controlador:
   luces, enchufes, termostatos, persianas, cerraduras y sensores por WiFi o Ethernet. Probado con
   un aparato Matter simulado; falta probarlo con uno real. Los de Thread, todavía no.
