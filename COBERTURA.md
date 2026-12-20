@@ -7,7 +7,7 @@ vez que se agrega un adaptador.
 *Brand coverage of the DoSync app across North America, Latin America and Europe,
 updated every time an adapter is added.*
 
-Última revisión: **15 de diciembre de 2026** (el consumo de los enchufes de Home Assistant, Zigbee2MQTT, Hubitat y Homey sirve para rutinas, desde la 0.6.9; antes, Smart Life / Tuya pasa a probado con aparatos reales; se aclara que los ventiladores con control remoto se manejan por infrarrojo; antes, MQTT: el estado de los sensores llega en vivo; antes, se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
+Última revisión: **20 de diciembre de 2026** (las cámaras ONVIF avisan movimiento, y persona si la cámara la distingue, para disparar rutinas; el hub puede mirar la foto con su detector o con IA, desde la 0.7.0; antes, el consumo de los enchufes de Home Assistant, Zigbee2MQTT, Hubitat y Homey sirve para rutinas, desde la 0.6.9; antes, Smart Life / Tuya pasa a probado con aparatos reales; se aclara que los ventiladores con control remoto se manejan por infrarrojo; antes, MQTT: el estado de los sensores llega en vivo; antes, se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
 
 ## Cómo leer la tabla
 
@@ -171,7 +171,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 
 | Marca | Región | Estado |
 |---|---|---|
-| Hikvision, Dahua, Reolink, Amcrest, Imou, Ezviz y toda cámara ONVIF | todas | ✅ 🧪 (red local: foto y **video en vivo** por RTSP; Imou Cruiser SE+ encontrada en una red real) |
+| Hikvision, Dahua, Reolink, Amcrest, Imou, Ezviz y toda cámara ONVIF | todas | ✅ 🧪 (red local: foto y **video en vivo** por RTSP; avisos de movimiento, y de persona en las que la distinguen, por ONVIF; Imou Cruiser SE+ encontrada en una red real, sus avisos sin probar todavía) |
 | TP-Link Tapo (cámaras) | NA · LA · EU | ✅ 🧪 (ONVIF en el puerto 2020, foto y video en vivo) |
 | Google Nest (cámaras y timbres) | NA · EU | ✅ 🧪 (avisos de movimiento, personas y timbre por Pub/Sub; sin fotos: la API solo da video en vivo) |
 | Intelbras Mibo | LA (Brasil) | ❓ (ONVIF según el modelo) |
@@ -216,6 +216,7 @@ humedad, prendé el extractor") o se consultan sin IA ("¿qué humedad hay en el
 | Hubitat y Homey: cualquier sensor que tengan | NA · EU | ✅ 🧪 (red local) |
 | Enphase: producción solar y consumo (W) | NA · EU | ✅ 🧪 (red local) |
 | Google Nest: movimiento en cámaras y timbres | NA · EU | ✅ 🧪 (avisos por Pub/Sub) |
+| Cámaras ONVIF: movimiento y persona | todas | ✅ 🧪 (red local, avisos ONVIF; con un hub, "solo si la cámara ve una persona, un animal o un vehículo" mirando la foto con el detector del hub o con IA) |
 
 ## Alarmas
 
