@@ -247,7 +247,7 @@ Desarmar siempre espera la confirmación de una persona, venga la orden de donde
 
 | Marca | Región | Estado |
 |---|---|---|
-| Shelly EM, enchufes con medición | todas | ✅ 🧪 (red local) |
+| Shelly EM, enchufes con medición | todas | ↪ (el consumo, por Home Assistant, Zigbee2MQTT, Hubitat o Homey; leído directo por WiFi, todavía no) |
 | Enphase (solar) | NA · EU | ✅ 🧪 (red local, con el token de Enlighten) |
 | SolarEdge (solar) | NA · EU | 🟢 (Modbus TCP local, SunSpec; la API en la nube lleva la clave en la dirección) |
 | Awair (calidad del aire) | NA | ✅ 🧪 (red local) |
