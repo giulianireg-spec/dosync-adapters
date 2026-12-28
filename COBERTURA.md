@@ -7,7 +7,7 @@ vez que se agrega un adaptador.
 *Brand coverage of the DoSync app across North America, Latin America and Europe,
 updated every time an adapter is added.*
 
-Última revisión: **21 de diciembre de 2026** (las cámaras ONVIF pasan a probadas con una cámara real: foto, mover, video en vivo, avisos de movimiento y rutinas; antes, las cámaras ONVIF avisan movimiento, y persona si la cámara la distingue, para disparar rutinas; el hub puede mirar la foto con su detector o con IA, desde la 0.7.0; antes, el consumo de los enchufes de Home Assistant, Zigbee2MQTT, Hubitat y Homey sirve para rutinas, desde la 0.6.9; antes, Smart Life / Tuya pasa a probado con aparatos reales; se aclara que los ventiladores con control remoto se manejan por infrarrojo; antes, MQTT: el estado de los sensores llega en vivo; antes, se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
+Última revisión: **28 de diciembre de 2026** (DoSync 0.8.0 y hub 0.4.0: Zigbee directo con un adaptador USB en el hub, sin Home Assistant ni Zigbee2MQTT; portones y persianas con control remoto de radio, con un Broadlink RM Pro o RM4 Pro; los parlantes con Google Cast dicen un texto en voz alta; las lámparas Shelly Duo y Vintage; antes, las cámaras ONVIF pasan a probadas con una cámara real: foto, mover, video en vivo, avisos de movimiento y rutinas; antes, las cámaras ONVIF avisan movimiento, y persona si la cámara la distingue, para disparar rutinas; el hub puede mirar la foto con su detector o con IA, desde la 0.7.0; antes, el consumo de los enchufes de Home Assistant, Zigbee2MQTT, Hubitat y Homey sirve para rutinas, desde la 0.6.9; antes, Smart Life / Tuya pasa a probado con aparatos reales; se aclara que los ventiladores con control remoto se manejan por infrarrojo; antes, MQTT: el estado de los sensores llega en vivo; antes, se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
 
 ## Cómo leer la tabla
 
@@ -29,7 +29,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 
 ## Resumen
 
-- **Funcionan hoy:** 80 marcas o familias, más cientos de aires, teles y equipos por infrarrojo.
+- **Funcionan hoy:** más de 80 marcas o familias, más cientos de aires, teles y equipos por infrarrojo.
   **Probadas con el aparato real:** Philips WiZ, Smart Life / Tuya, teles Samsung y Philips, teles y aires por infrarrojo
   (un aire Hyundai real) y parlantes Bluetooth. El resto (🧪) pasa las pruebas con simuladores de
   cada protocolo y falta probarlo con el aparato.
@@ -40,6 +40,13 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 - **Matter:** directo con el hub DoSync (computadora o Raspberry Pi), que hace de controlador:
   luces, enchufes, termostatos, persianas, cerraduras y sensores por WiFi o Ethernet. Probado con
   un aparato Matter simulado; falta probarlo con uno real. Los de Thread, todavía no.
+- **Zigbee:** directo con el hub DoSync y un adaptador Zigbee USB, sin Home Assistant ni
+  Zigbee2MQTT (desde el hub 0.4.0). El hub es el coordinador de la red y reconoce el mismo
+  catálogo que Zigbee2MQTT, los Zigbee de Tuya incluidos: luces, enchufes, persianas, cerraduras,
+  termostatos, ventiladores y sensores. Probado con un adaptador simulado; falta probarlo con uno real.
+- **Controles remotos de radio (433 o 315 MHz):** portones y persianas, con un Broadlink RM Pro o
+  RM4 Pro que aprende el código del control (desde la 0.8.0). Los de código variable (rolling
+  code), que cambian el código en cada uso, no se pueden copiar.
 - **Proyectos caseros:** cualquier equipo que se anuncie por MQTT (Tasmota, ESPHome, Shelly,
   OpenMQTTGateway, Raspberry Pi o ESP32 propios), sin Home Assistant.
 - **Funciones propias (todo lo que el aparato sabe hacer):** ver la sección al final. Las
@@ -71,7 +78,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Calex (luces, tiras LED y enchufes) | EU | ✅ (es Tuya: los aparatos se pasan de la app Calex Smart a Smart Life) |
 | Govee | NA · EU | ✅ 🧪 (red local o cuenta) |
 | Xiaomi / Mi Home y Yeelight | LA · EU | ✅ 🧪 (red local) |
-| Shelly | EU · NA | ✅ 🧪 (red local; también con contraseña, 1.ª y 2.ª generación) |
+| Shelly | EU · NA | ✅ 🧪 (red local; también con contraseña, 1.ª y 2.ª generación; también las lámparas Duo y Vintage) |
 | Sonoff (modo DIY) y Tasmota | LA · EU | ✅ 🧪 (red local; Tasmota también con contraseña) |
 | IKEA DIRIGERA | EU · NA | ✅ 🧪 (red local) |
 | LIFX, Nanoleaf, Elgato, WLED, Magic Home | NA · EU | ✅ 🧪 (red local) |
@@ -79,7 +86,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Lutron Caséta Smart Bridge PRO y RA2 Select | NA | ✅ 🧪 (red local, protocolo de integración oficial de Lutron) |
 | Lutron Caséta con el puente común | NA | ↪ (SmartThings o Home Assistant) |
 | Leviton, Eve | NA · EU | ↪ (Matter o SmartThings) |
-| Innr, Osram/Ledvance Zigbee, Aqara | EU · LA | ↪ (Zigbee2MQTT, deCONZ, Matter) |
+| Innr, Osram/Ledvance Zigbee, Aqara | EU · LA | ✅ 🧪 (con el adaptador Zigbee del hub DoSync) · ↪ (Zigbee2MQTT, deCONZ, Matter) |
 | Netzhome, Tecnolite Connect | LA (México) | ❓ |
 | Intelbras Izy, Ekaza | LA (Brasil) | ❓ |
 | Wyze, Meross, GE Cync | NA | ⛔ |
@@ -111,7 +118,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Sonos | NA · EU | ✅ 🧪 (red local) |
 | Bose SoundTouch | NA · EU | ✅ 🧪 (red local) |
 | Denon / Marantz / HEOS, Yamaha MusicCast, Onkyo / Pioneer | NA · EU | ✅ 🧪 (red local) |
-| Google Nest y parlantes con Google Cast (JBL, Sony) | NA · LA · EU | ✅ 🧪 (red local) |
+| Google Nest y parlantes con Google Cast (JBL, Sony) | NA · LA · EU | ✅ 🧪 (red local; también dicen un texto en voz alta, ahora o a una hora) |
 | Parlantes Bluetooth (LG XBOOM, JBL) | todas | ✅ (Bluetooth) |
 | Amazon Echo, Apple HomePod | NA · LA · EU | ⛔ |
 
@@ -161,6 +168,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | SwitchBot | NA · EU | ✅ 🧪 (cuenta de la marca) |
 | Portones con ratgdo / ESPHome | NA | ✅ 🧪 (red local) |
 | Tailwind (portones) | NA | ✅ 🧪 (red local) |
+| Portones con control remoto de radio (433 o 315 MHz) | todas | ✅ 🧪 (con un Broadlink RM Pro o RM4 Pro, que aprende el código del control; como un botón suele abrir y cerrar, DoSync pregunta antes; los de código variable no se pueden copiar) |
 | TTLock y las cerraduras chinas que lo usan | LA · EU | 🟡 (registro en su plataforma abierta) |
 | Yale / August, Schlage, Kwikset, Level | NA · EU | ↪ (Matter o Home Assistant) |
 | Samsung (cerraduras SDS) | LA · NA | ↪ (SmartThings) |
@@ -195,6 +203,8 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Hunter Douglas PowerView | NA · EU | ✅ 🧪 (red local) |
 | IKEA, SwitchBot Curtain | EU · NA | ✅ 🧪 |
 | Lutron Serena | NA | ✅ 🧪 (con Smart Bridge PRO o RA2 Select) |
+| Persianas y toldos con control remoto de radio (433 o 315 MHz) | todas | ✅ 🧪 (con un Broadlink RM Pro o RM4 Pro, que aprende el código del control; los de código variable no se pueden copiar) |
+| Persianas Zigbee | todas | ✅ 🧪 (con el adaptador Zigbee del hub DoSync) |
 
 ## Sensores (temperatura, humedad, CO₂, puerta, movimiento, agua)
 
@@ -205,6 +215,7 @@ humedad, prendé el extractor") o se consultan sin IA ("¿qué humedad hay en el
 |---|---|---|
 | Cualquier sensor en Home Assistant (Zigbee, Z-Wave, Matter, Aqara, Sonoff…) | todas | ✅ 🧪 (red local) |
 | Cualquier sensor en Zigbee2MQTT (Aqara, Sonoff, Tuya Zigbee, IKEA…) | todas | ✅ 🧪 (red local; al instante si el broker retiene los mensajes) |
+| Sensores Zigbee con el adaptador Zigbee del hub DoSync (Aqara, Sonoff, Tuya Zigbee, IKEA…) | todas | ✅ 🧪 (sin Home Assistant ni Zigbee2MQTT; avisan al instante, y un sensor de puerta conserva su estado después de un corte de luz) |
 | Placas ESPHome con sensores (DHT, BME280, SCD40, PIR, contacto) | todas | ✅ 🧪 (red local) |
 | SwitchBot Meter, Meter Plus, Meter Pro (CO₂), Outdoor, Hub 2, puerta, movimiento, agua | todas | ✅ 🧪 (cuenta de la marca) |
 | Netatmo estación meteorológica y Healthy Home Coach | EU · NA | ✅ 🧪 (cuenta de la marca; si se conectó antes, volver a conectar) |
@@ -212,7 +223,7 @@ humedad, prendé el extractor") o se consultan sin IA ("¿qué humedad hay en el
 | Termómetros Xiaomi LYWSD03MMC y similares con firmware pvvx o ATC | todas | ✅ 🧪 (Bluetooth) |
 | Termómetros Xiaomi con el firmware original | todas | ↪ (cifran con una clave de la nube de Xiaomi: por Home Assistant) |
 | Shelly H&T y Door/Window por WiFi | todas | ↪ (duermen para ahorrar pila: por Home Assistant o MQTT) |
-| Sensores Tuya / Smart Life | todas | ↪ (por Home Assistant o Zigbee2MQTT) |
+| Sensores Tuya / Smart Life | todas | ✅ 🧪 los Zigbee, con el adaptador Zigbee del hub DoSync · ↪ (por Home Assistant o Zigbee2MQTT) |
 | Awair (Element, Omni, Mint) | NA | ✅ 🧪 (red local) |
 | Hubitat y Homey: cualquier sensor que tengan | NA · EU | ✅ 🧪 (red local) |
 | Enphase: producción solar y consumo (W) | NA · EU | ✅ 🧪 (red local) |
@@ -261,6 +272,7 @@ Desarmar siempre espera la confirmación de una persona, venga la orden de donde
 | Home Assistant | todas | ✅ 🧪 (red local) |
 | Samsung SmartThings | todas | ✅ 🧪 (cuenta) · 🟡 para que el acceso no venza |
 | Zigbee2MQTT, deCONZ, ESPHome, Homematic CCU | todas | ✅ 🧪 (red local) |
+| Zigbee directo (un adaptador Zigbee USB en el hub DoSync) | todas | ✅ 🧪 (el hub es el coordinador de la red y reconoce el catálogo de Zigbee2MQTT; probado con un adaptador simulado, falta con uno real) |
 | Matter (por WiFi o Ethernet: luces, enchufes, termostatos, persianas, cerraduras y sensores) | todas | ✅ 🧪 directo con el hub DoSync en una computadora o Raspberry Pi: el hub es el controlador y se suma cada aparato con su código. Thread todavía no (hace falta un border router). También por Home Assistant |
 | Hubitat | NA | ✅ 🧪 (red local, Maker API) |
 | Homey Pro | EU | ✅ 🧪 (red local, clave API) |
