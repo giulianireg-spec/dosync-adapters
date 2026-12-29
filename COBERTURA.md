@@ -126,7 +126,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 
 | Marca | Región | Estado |
 |---|---|---|
-| Cualquier aire con control remoto: BGH, Philco, Surrey, Carrier, Midea, Hisense, Mirage, Fujitsu, Hitachi | todas | ✅ (infrarrojo, biblioteca de cientos de modelos) |
+| Cualquier aire con control remoto: BGH, Philco, Surrey, Carrier, Midea, Hisense, Mirage, Fujitsu, Hitachi | todas | ✅ (infrarrojo, biblioteca de cientos de modelos; escribir BGH muestra los Midea, porque el BGH Silent Air usa sus mismos códigos) |
 | Hyundai (aires) | LA | ✅ (infrarrojo; **probado con un aire real** desde el emisor del celular, modelo HY6INV) |
 | Ventiladores con control remoto | todas | ✅ 🧪 (infrarrojo: de la biblioteca o aprendiendo los botones del control) |
 | LG ThinQ | NA · LA · EU | ✅ 🧪 (cuenta de la marca) |
@@ -143,7 +143,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Honeywell / Resideo (Lyric, T-series) | NA · EU | 🟡 (programa de desarrolladores de Resideo) |
 | Danfoss Ally | EU | 🟡 (API oficial con registro) |
 | ecobee | NA | ↪ (Home Assistant; no da claves nuevas a desarrolladores) |
-| BGH Smart Control, Mitsubishi (MELCloud, Kumo), Midea por la nube, Hisense ConnectLife, Fujitsu FGLair | todas | ↪ (infrarrojo) · ⛔ por la nube |
+| BGH Smart Control (su nube cerró el 31/12/2025; el kit HPA4911 se maneja por la red local), Mitsubishi (MELCloud, Kumo), Midea por la nube, Hisense ConnectLife, Fujitsu FGLair | todas | ↪ (infrarrojo) · ⛔ por la nube |
 | Hive | EU (Reino Unido) | ⛔ |
 
 ## Electrodomésticos
@@ -288,6 +288,7 @@ Desarmar siempre espera la confirmación de una persona, venga la orden de donde
 - Aspiradoras robot, concentración del mercado y datos de IDC: https://www.marketresearch.com/Prof-Research-v4036/Global-Robot-Vacuum-Cleaner-Consolidation-44817065/ · https://global.chinadaily.com.cn/a/202603/16/WS69b7361fa310d6866eb3deb7.html
 - Europa, líderes de casa inteligente (Signify, Bosch, Legrand, Somfy): https://www.gminsights.com/industry-analysis/europe-smart-home-market
 - Aires en Argentina (BGH, Philco, Surrey, TCL, Hisense): https://www.cronista.com/negocios/exploto-la-venta-de-aires-acondicionados-a-que-precios-se-consiguen-los-mas-demandados · https://mejorescompras.com.ar/mas-vendidos/mejores-aires-acondicionados-hot-sale-2026
+- BGH: el control del Silent Air es del protocolo de Midea: https://alexisbalbachan.github.io/blog/2026/02/21/Decoding-Midea-BGH-Silent-Air-IR-Protocol.html · el cierre de la nube de BGH Smart Control y el manejo local del kit: https://community.home-assistant.io/t/bgh-smart-control-is-dead-long-live-to-local-bgh-smart-control/974020 · https://github.com/arpena/hpa4911
 - México, oferta de casa inteligente en Home Depot y tendencias de Tecnolite: https://www.homedepot.com.mx/s/inteligentE · https://cdn.uc.assets.prezly.com/305eb170-5672-404c-b394-a9c0e84644da/-/inline/no/Tecnolite_PR_Mayo2023_Hogares%20inteligentes%20TENDENCIA_V1%20(1).pdf
 - Brasil, Positivo e Intelbras: https://www.tecmundo.com.br/produto/284446-tudo-voce-precisa-saber-comprar-artigos-inteligentes.htm · https://academia.nubimetrics.com/br/smart-home-produtos-em-alta-e-commerce
 - Climatización en el Reino Unido (Hive, Resideo, Drayton Wiser): https://community.openhab.org/t/resideo-api-binding-for-honeywell-thermostats-and-sensors/159903 · https://community.home-assistant.io/t/recommended-a-heating-control-in-the-uk-for-ha/125725
