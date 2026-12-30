@@ -7,7 +7,7 @@ vez que se agrega un adaptador.
 *Brand coverage of the DoSync app across North America, Latin America and Europe,
 updated every time an adapter is added.*
 
-Última revisión: **28 de diciembre de 2026** (DoSync 0.8.0 y hub 0.4.0: Zigbee directo con un adaptador USB en el hub, sin Home Assistant ni Zigbee2MQTT; portones y persianas con control remoto de radio, con un Broadlink RM Pro o RM4 Pro; los parlantes con Google Cast dicen un texto en voz alta; las lámparas Shelly Duo y Vintage; antes, las cámaras ONVIF pasan a probadas con una cámara real: foto, mover, video en vivo, avisos de movimiento y rutinas; antes, las cámaras ONVIF avisan movimiento, y persona si la cámara la distingue, para disparar rutinas; el hub puede mirar la foto con su detector o con IA, desde la 0.7.0; antes, el consumo de los enchufes de Home Assistant, Zigbee2MQTT, Hubitat y Homey sirve para rutinas, desde la 0.6.9; antes, Smart Life / Tuya pasa a probado con aparatos reales; se aclara que los ventiladores con control remoto se manejan por infrarrojo; antes, MQTT: el estado de los sensores llega en vivo; antes, se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
+Última revisión: **30 de diciembre de 2026** (hub 0.5.0, en preparación: Z-Wave directo con un stick USB en el hub, sin Home Assistant ni Z-Wave JS UI; antes, DoSync 0.8.0 y hub 0.4.0: Zigbee directo con un adaptador USB en el hub, sin Home Assistant ni Zigbee2MQTT; portones y persianas con control remoto de radio, con un Broadlink RM Pro o RM4 Pro; los parlantes con Google Cast dicen un texto en voz alta; las lámparas Shelly Duo y Vintage; antes, las cámaras ONVIF pasan a probadas con una cámara real: foto, mover, video en vivo, avisos de movimiento y rutinas; antes, las cámaras ONVIF avisan movimiento, y persona si la cámara la distingue, para disparar rutinas; el hub puede mirar la foto con su detector o con IA, desde la 0.7.0; antes, el consumo de los enchufes de Home Assistant, Zigbee2MQTT, Hubitat y Homey sirve para rutinas, desde la 0.6.9; antes, Smart Life / Tuya pasa a probado con aparatos reales; se aclara que los ventiladores con control remoto se manejan por infrarrojo; antes, MQTT: el estado de los sensores llega en vivo; antes, se separa lo probado con el aparato real de lo probado solo con simuladores; antes, se sumaron las funciones propias de cada aparato: lo que sabe hacer más allá de prender y apagar; antes, MQTT genérico, las alarmas DSC con Envisalink, los sensores, Hubitat, Homey, Tailwind, Awair, Enphase, Drayton Wiser y los avisos de cámaras Nest).
 
 ## Cómo leer la tabla
 
@@ -44,6 +44,14 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
   Zigbee2MQTT (desde el hub 0.4.0). El hub es el coordinador de la red y reconoce el mismo
   catálogo que Zigbee2MQTT, los Zigbee de Tuya incluidos: luces, enchufes, persianas, cerraduras,
   termostatos, ventiladores y sensores. Probado con un adaptador simulado; falta probarlo con uno real.
+- **Z-Wave:** directo con el hub DoSync y un stick Z-Wave USB (Zooz ZST10 o ZST39, Aeotec Z-Stick,
+  Home Assistant Connect ZWA-2…), sin Home Assistant ni Z-Wave JS UI (desde el hub 0.5.0). El hub es
+  el controlador de la red, con la seguridad S2 (pide el PIN del aparato solo si el aparato lo pide) y
+  la base de aparatos de zwave-js: llaves, dimmers, enchufes, persianas, cerraduras, portones,
+  termostatos y sensores (puerta, movimiento, agua, temperatura, humedad, CO₂, consumo y batería). Si
+  el stick ya tenía una red, sus aparatos aparecen solos. El stick y los aparatos tienen que ser de la
+  misma región (la frecuencia cambia entre América y Europa). Probado con un controlador simulado;
+  falta probarlo con uno real.
 - **Controles remotos de radio (433 o 315 MHz):** portones y persianas, con un Broadlink RM Pro o
   RM4 Pro que aprende el código del control (desde la 0.8.0). Los de código variable (rolling
   code), que cambian el código en cada uso, no se pueden copiar.
@@ -87,6 +95,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Lutron Caséta con el puente común | NA | ↪ (SmartThings o Home Assistant) |
 | Leviton, Eve | NA · EU | ↪ (Matter o SmartThings) |
 | Innr, Osram/Ledvance Zigbee, Aqara | EU · LA | ✅ 🧪 (con el adaptador Zigbee del hub DoSync) · ↪ (Zigbee2MQTT, deCONZ, Matter) |
+| Llaves, dimmers y enchufes Z-Wave (Zooz, Aeotec, Fibaro, Leviton, GE/Jasco…) | NA · EU | ✅ 🧪 (con un stick Z-Wave en el hub DoSync; un enchufe doble, un aparato por toma) |
 | Netzhome, Tecnolite Connect | LA (México) | ❓ |
 | Intelbras Izy, Ekaza | LA (Brasil) | ❓ |
 | Wyze, Meross, GE Cync | NA | ⛔ |
@@ -140,6 +149,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Drayton Wiser | EU (Reino Unido) | ✅ 🧪 (red local, con la clave del modo Setup del hub) |
 | Válvulas de radiador Tuya Zigbee (EZAIOT y otras marcas Smart Life, con su gateway) | EU | ✅ (cuenta Tuya, **probado con válvulas reales**: temperatura pedida y medida, de a medio grado; el modo propio de cada válvula como función) |
 | Termostatos Tuya Zigbee de caldera o bomba de calor (con su gateway), aunque no sigan el conjunto estándar de Tuya | EU | ✅ (cuenta Tuya, **probado con uno real**: se toman del modelo del aparato; encendido, temperatura y sus programas como funciones) |
+| Termostatos Z-Wave | NA · EU | ✅ 🧪 (con un stick Z-Wave en el hub DoSync: temperatura pedida, en °C aunque el aparato use °F; los modos que tenga; prender vuelve al último modo) |
 | Honeywell / Resideo (Lyric, T-series) | NA · EU | 🟡 (programa de desarrolladores de Resideo) |
 | Danfoss Ally | EU | 🟡 (API oficial con registro) |
 | ecobee | NA | ↪ (Home Assistant; no da claves nuevas a desarrolladores) |
@@ -170,7 +180,8 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Tailwind (portones) | NA | ✅ 🧪 (red local) |
 | Portones con control remoto de radio (433 o 315 MHz) | todas | ✅ 🧪 (con un Broadlink RM Pro o RM4 Pro, que aprende el código del control; como un botón suele abrir y cerrar, DoSync pregunta antes; los de código variable no se pueden copiar) |
 | TTLock y las cerraduras chinas que lo usan | LA · EU | 🟡 (registro en su plataforma abierta) |
-| Yale / August, Schlage, Kwikset, Level | NA · EU | ↪ (Matter o Home Assistant) |
+| Yale / August, Schlage, Kwikset, Level | NA · EU | ↪ (Matter o Home Assistant) · ✅ 🧪 las que tienen módulo Z-Wave (ver abajo) |
+| Cerraduras y portones Z-Wave | NA · EU | ✅ 🧪 (con un stick Z-Wave en el hub DoSync; destrabar y abrir piden confirmación) |
 | Samsung (cerraduras SDS) | LA · NA | ↪ (SmartThings) |
 | Intelbras | LA (Brasil) | ❓ |
 | Chamberlain MyQ | NA | ⛔ |
@@ -205,6 +216,7 @@ técnica de cada marca. El orden dentro de cada categoría es por presencia, de 
 | Lutron Serena | NA | ✅ 🧪 (con Smart Bridge PRO o RA2 Select) |
 | Persianas y toldos con control remoto de radio (433 o 315 MHz) | todas | ✅ 🧪 (con un Broadlink RM Pro o RM4 Pro, que aprende el código del control; los de código variable no se pueden copiar) |
 | Persianas Zigbee | todas | ✅ 🧪 (con el adaptador Zigbee del hub DoSync) |
+| Persianas Z-Wave | NA · EU | ✅ 🧪 (con un stick Z-Wave en el hub DoSync: abrir, cerrar, posición y parar) |
 
 ## Sensores (temperatura, humedad, CO₂, puerta, movimiento, agua)
 
@@ -216,6 +228,7 @@ humedad, prendé el extractor") o se consultan sin IA ("¿qué humedad hay en el
 | Cualquier sensor en Home Assistant (Zigbee, Z-Wave, Matter, Aqara, Sonoff…) | todas | ✅ 🧪 (red local) |
 | Cualquier sensor en Zigbee2MQTT (Aqara, Sonoff, Tuya Zigbee, IKEA…) | todas | ✅ 🧪 (red local; al instante si el broker retiene los mensajes) |
 | Sensores Zigbee con el adaptador Zigbee del hub DoSync (Aqara, Sonoff, Tuya Zigbee, IKEA…) | todas | ✅ 🧪 (sin Home Assistant ni Zigbee2MQTT; avisan al instante, y un sensor de puerta conserva su estado después de un corte de luz) |
+| Sensores Z-Wave con un stick en el hub DoSync (Aeotec, Zooz, Fibaro…) | NA · EU | ✅ 🧪 (puerta, movimiento, agua, temperatura, humedad, CO₂, consumo y batería; avisan al instante) |
 | Placas ESPHome con sensores (DHT, BME280, SCD40, PIR, contacto) | todas | ✅ 🧪 (red local) |
 | SwitchBot Meter, Meter Plus, Meter Pro (CO₂), Outdoor, Hub 2, puerta, movimiento, agua | todas | ✅ 🧪 (cuenta de la marca) |
 | Netatmo estación meteorológica y Healthy Home Coach | EU · NA | ✅ 🧪 (cuenta de la marca; si se conectó antes, volver a conectar) |
@@ -273,6 +286,7 @@ Desarmar siempre espera la confirmación de una persona, venga la orden de donde
 | Samsung SmartThings | todas | ✅ 🧪 (cuenta) · 🟡 para que el acceso no venza |
 | Zigbee2MQTT, deCONZ, ESPHome, Homematic CCU | todas | ✅ 🧪 (red local) |
 | Zigbee directo (un adaptador Zigbee USB en el hub DoSync) | todas | ✅ 🧪 (el hub es el coordinador de la red y reconoce el catálogo de Zigbee2MQTT; probado con un adaptador simulado, falta con uno real) |
+| Z-Wave directo (un stick Z-Wave USB en el hub DoSync) | todas (el stick y los aparatos, de la misma región) | ✅ 🧪 (el hub es el controlador de la red, con seguridad S2 y la base de aparatos de zwave-js; si el stick ya tenía aparatos, aparecen solos; probado con un controlador simulado, falta con uno real) |
 | Matter (por WiFi o Ethernet: luces, enchufes, termostatos, persianas, cerraduras y sensores) | todas | ✅ 🧪 directo con el hub DoSync en una computadora o Raspberry Pi: el hub es el controlador y se suma cada aparato con su código. Thread todavía no (hace falta un border router). También por Home Assistant |
 | Hubitat | NA | ✅ 🧪 (red local, Maker API) |
 | Homey Pro | EU | ✅ 🧪 (red local, clave API) |
